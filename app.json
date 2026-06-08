@@ -1,14 +1,19 @@
 {
   "expo": {
-    "name": "StableBookManager",
-    "slug": "StableBookManager",
+    "name": "Horse Booking Manager",
+    "slug": "horse-booking-manager",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "stablebookmanager",
-    "userInterfaceStyle": "automatic",
+    "scheme": "horsebookingmanager",
+    "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow Horse Booking Manager to capture booking receipt photos.",
+        "NSPhotoLibraryUsageDescription": "Allow Horse Booking Manager to attach booking receipt images."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -17,7 +22,14 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.INTERNET"
+      ],
+      "package": "com.anonymous.horsebookingmanager"
     },
     "web": {
       "output": "static",
@@ -28,11 +40,32 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#173B4F",
           "android": {
             "image": "./assets/images/splash-icon.png",
             "imageWidth": 76
           }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#173B4F",
+          "defaultChannel": "booking-reminders"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Horse Booking Manager to attach booking receipt images.",
+          "cameraPermission": "Allow Horse Booking Manager to capture booking receipt photos."
+        }
+      ],
+      [
+        "expo-file-system",
+        {
+          "supportsOpeningDocumentsInPlace": true,
+          "enableFileSharing": true
         }
       ]
     ],
